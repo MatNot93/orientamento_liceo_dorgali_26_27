@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fuga dalla Terza Media</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet"><style id="css">
+/* VOICE: gioco da classe, avventuroso ma leggibile dal fondo dell'aula (LIM)
+   IDEA: una porta blindata da aprire, con una cassa di monete (i Pirini) per ogni squadra
+   PICTURE: il caveau, i foglietti gialli delle cifre e la barra delle squadre con i loro scienziati
+   COLOUR and TYPE: blu notte, azzurro e celeste, oro delle monete; Chakra Petch + Atkinson Hyperlegible
+   LAYOUT: domanda grande a sinistra, cifre a destra, barra dei Pirini sempre in basso */
+:root{color-scheme:dark;--bg:#0c3466;--bg2:#082650;--panel:#12447f;--line:#2e6bb0;--ink:#f2f8ff;--mut:#bcd8f5;--acc:#5fd0ff;--note:#ffd447;--ok:#8ef0c0;--bad:#ff9a8a;--f1:'Chakra Petch',system-ui,sans-serif;--f2:'Atkinson Hyperlegible',system-ui,sans-serif;--coin:url("data:image/webp;base64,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")}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg) radial-gradient(1200px 640px at 85% -10%,#1d63b5,transparent) no-repeat;color:var(--ink);font:17px/1.5 var(--f2);overflow-x:clip}
+#root{min-height:100vh;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel);padding:8px 16px;font-weight:700}
+button:hover{border-color:var(--mut)}
+button[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--note);outline-offset:2px}
+input,select,textarea{font-size:16px;background:var(--bg2);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+textarea{resize:vertical}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(3vw,14px);background:var(--bg2);border-bottom:2px solid var(--line)}
+.brand{flex:1 1 220px;font:700 20px/1.15 var(--f1)}
+.brand small{display:block;font:400 15px var(--f2);color:var(--mut);margin-top:2px}
+.timer{font:700 clamp(30px,4vw,46px)/1 var(--f1);font-variant-numeric:tabular-nums;padding:6px 16px;border-radius:12px;background:#061d3e;border:2px solid var(--line);white-space:nowrap}
+.timer.urgent{color:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+main{flex:1;width:100%;padding:clamp(16px,3vw,36px) max(3vw,14px);max-width:1320px;margin:0 auto}
+h1{font:700 clamp(34px,5vw,54px)/1.05 var(--f1);margin:0 0 14px;text-wrap:balance}
+h2{font:700 24px/1.15 var(--f1);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:clamp(18px,2.5vw,32px);box-shadow:0 10px 0 var(--bg2)}
+.kicker{color:var(--acc);font-weight:700;font-size:16px;margin:0 0 8px}
+.qtext{font:700 clamp(26px,3.2vw,42px)/1.2 var(--f2);margin:0 0 22px;text-wrap:balance;white-space:pre-line}
+.turn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--bg2);border-radius:14px;padding:8px 14px;margin-bottom:18px;font-size:19px}
+.turn b{color:var(--note)}
+.pts{margin-left:auto;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.coin{display:inline-block;width:1.5em;height:1.5em;flex:none;border-radius:50%;background:var(--coin) center/cover;box-shadow:0 2px 0 #9a6f10;vertical-align:middle}
+.av{width:44px;height:44px;flex:none;display:block}
+.av.lg{width:64px;height:64px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;font-size:clamp(18px,2vw,24px);padding:14px 18px;min-height:76px;background:var(--bg2)}
+.opt i{font:700 22px var(--f1);font-style:normal;width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--acc);color:#04223f}
+.opt[disabled]{opacity:.35;text-decoration:line-through}
+.ans{display:flex;gap:12px;flex-wrap:wrap}
+.ans input{flex:1 1 220px;font-size:26px;min-height:64px}
+.go{background:var(--acc);border-color:var(--acc);color:#04223f;font-size:20px;padding:12px 26px}
+.go:hover{border-color:var(--ink)}
+.buy{display:inline-flex;align-items:center;gap:8px;background:var(--note);border-color:var(--note);color:#2a2000}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.msg{margin:16px 0 0;font-size:19px;font-weight:700}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hint{background:var(--note);color:#222;border-radius:12px;padding:12px 16px;margin-top:16px;font-size:19px}
+.intro-room{font-size:18px;color:var(--mut);margin:0 0 14px;font-style:italic}
+.side{display:grid;gap:18px}
+.side .card{padding:18px}
+.digits{display:flex;gap:10px;flex-wrap:wrap}
+.dig{width:56px;height:64px;display:grid;place-items:center;font:700 32px var(--f1);border-radius:6px;background:var(--bg2);border:2px dashed var(--line);color:var(--mut)}
+.dig.on{background:var(--note);color:#222;border:0;transform:rotate(-3deg);box-shadow:0 4px 0 #b8941c}
+.dig.on:nth-child(2n){transform:rotate(2deg)}
+.dig.big{width:84px;height:96px;font-size:48px}
+.fb .big{font:700 clamp(28px,3vw,40px)/1.15 var(--f1);margin:0 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.expl{font-size:20px;max-width:60ch}
+.found{display:flex;align-items:center;gap:18px;margin-top:22px;font-size:20px;font-weight:700}
+.small{font-size:14px;color:var(--mut);margin:10px 0 0}
+.setup,.lock{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,3vw,40px);align-items:center}
+.lock{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.story{font-size:20px;color:var(--mut);max-width:58ch;white-space:pre-line}
+.rules{padding-left:22px;font-size:18px;max-width:58ch}
+.rules li{margin:6px 0}
+.names{display:grid;gap:10px;margin:12px 0}
+.nm{display:flex;gap:10px;align-items:center}
+.nm button{padding:2px;border-radius:50%;min-height:0;background:transparent;border-color:transparent}
+.nm .av{width:56px;height:56px}
+.nm button:hover{border-color:var(--acc)}
+.f{display:grid;gap:4px;margin:10px 0}
+.f span{font-size:14px;color:var(--mut);font-weight:700}
+.vault svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.setup .vault svg{max-width:200px;margin-bottom:12px}
+.door{transition:transform 1.1s cubic-bezier(.6,0,.3,1);transform-box:view-box;transform-origin:18px 150px}
+.door.open{transform:scaleX(.1)}
+.clue{font-size:clamp(20px,2.2vw,27px);font-weight:700;background:var(--bg2);border-left:6px solid var(--note);padding:14px 18px;border-radius:8px;margin:18px 0}
+.book{background:var(--bg2);border-radius:14px;padding:10px 14px;margin-bottom:18px}
+.book .lab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:19px;font-weight:700;margin-bottom:8px}
+.book .lab .pts{margin-left:auto}
+.teams{display:flex;gap:8px;flex-wrap:wrap}
+.tb{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;background:var(--panel);font-size:17px}
+.tb.on{border-color:var(--note);background:#1b5296;color:var(--note)}
+.tb.out{opacity:.4;text-decoration:line-through}
+.wait{color:var(--note);font-weight:700}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.who label{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;border:2px solid var(--line);background:var(--bg2);cursor:pointer;font-weight:700;min-height:44px}
+.who input{position:absolute;opacity:0;width:1px;height:1px}
+.who label:has(input:checked){border-color:var(--note);background:#1b5296}
+.who label:has(input:focus-visible){outline:3px solid var(--note)}
+.end{max-width:760px;margin:0 auto;text-align:center}
+.end .row{justify-content:center}
+.rank{list-style:none;padding:0;margin:26px 0;display:grid;gap:10px;text-align:left}
+.rank li{display:grid;grid-template-columns:40px auto minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 18px;font-size:22px}
+.rank li:first-child{background:var(--note);color:#222;border-color:var(--note);font-size:28px}
+.pos{font:700 30px var(--f1)}
+.rank .s{font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.bar{position:sticky;bottom:0;z-index:20;background:#061d3e;border-top:2px solid var(--line);padding:8px max(2vw,10px);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;box-shadow:0 -8px 24px #0006}
+.chip{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 4px;border-radius:999px;background:var(--panel);border:2px solid transparent}
+.chip.now{border-color:var(--note);background:#1b5296}
+.chip .n{font-weight:700;font-size:17px;max-width:11ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .s{font:700 26px var(--f1);font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.chip button{min-height:34px;min-width:34px;padding:0 6px;font-size:14px;border-radius:999px;background:transparent;border-color:var(--line)}
+.chip.zero .s{color:var(--bad)}
+.pinbox{position:fixed;inset:0;z-index:60;background:#041633cc;display:grid;place-items:center;padding:16px}
+.pinbox .card{width:min(420px,100%)}
+.pinbox input{font-size:28px;letter-spacing:.4em;text-align:center}
+.ed{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto}
+.ed-in{max-width:980px;margin:0 auto;padding:0 max(3vw,14px) 80px}
+.ed-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:14px 0;z-index:2;border-bottom:2px solid var(--line)}
+.ed-head h2{flex:1 1 200px;margin:0}
+.ed-sec,.room{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.room summary,.ed-sec summary{font:700 20px var(--f1);cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.room summary span{font:400 15px var(--f2);color:var(--mut);margin-left:auto}
+.ed-sec h3{font:700 18px var(--f1);margin:14px 0 0;display:flex;align-items:center;gap:8px}
+.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.qed{background:var(--bg2);border-radius:12px;padding:14px;margin:14px 0}
+.qed-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qed-h .sp{flex:1}
+.oe{display:flex;gap:10px;align-items:center;margin:8px 0}
+.oe input[type=radio]{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--note)}
+.danger{border-color:#8a4a52;color:var(--bad)}
+.ed-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:900px){.grid,.setup,.lock{grid-template-columns:minmax(0,1fr)}.lock .vault svg{max-width:280px}}
+@media(max-width:600px){.opts,.two,.three{grid-template-columns:minmax(0,1fr)}.dig{width:48px;height:56px;font-size:28px}.chip .n{display:none}.chip .s{font-size:22px}.rank li{grid-template-columns:30px auto minmax(0,1fr);font-size:19px}.rank .s{grid-column:3}}
+@media(prefers-reduced-motion:reduce){.timer.urgent{animation:none}.door{transition:none}}
+</style></head><body><div id="root"></div><template id="shell">
+<header class="top">
+  <div class="brand"><span id="tTitolo"></span><small id="tStanza"></small></div>
+  <div class="timer" id="timer" role="timer" aria-label="Tempo rimasto">30:00</div>
+  <div class="tools"><button id="bPausa">Pausa</button><button id="bFull">Schermo intero</button><button id="bEdit">Modifica il gioco</button></div>
+</header>
+<main id="view"></main>
+<footer id="bar" class="bar" aria-label="Pirini delle squadre" hidden=""></footer>
+<div id="pin" class="pinbox" hidden="" role="dialog" aria-modal="true" aria-labelledby="pinT"><form class="card" id="pinF"><h2 id="pinT">Area insegnante</h2><label class="f"><span>Inserisci il PIN per modificare il gioco</span><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label><p id="pinMsg" class="msg bad" role="status"></p><div class="row"><button type="button" id="pinNo">Annulla</button><button class="go">Entra</button></div></form></div>
+<div id="editor" class="ed" hidden="" role="dialog" aria-modal="true" aria-labelledby="edT">
+  <div class="ed-in">
+    <div class="ed-head"><h2 id="edT">Modifica il gioco</h2><div class="tools"><button id="edCancel">Chiudi senza salvare</button><button id="edSave" class="go">Salva modifiche</button></div></div>
+    <p class="small" id="edNote">Quando salvi, le modifiche diventano la nuova versione del sito: chi lo apre vede subito le domande aggiornate.</p>
+    <p id="edMsg" class="msg" role="status"></p>
+    <div id="edBody"></div>
+    <details class="ed-sec"><summary>Copia o importa i dati (backup)</summary>
+      <p class="small">Copia tutte le domande per conservarle o per creare un'altra versione del gioco. Per importarle, incolla i dati qui sotto, premi Importa e poi Salva modifiche.</p>
+      <div class="row"><button id="edCopy">Copia i dati</button><button id="edDown" hidden="">Scarica la pagina aggiornata (index.html)</button></div>
+      <label class="f"><span>Dati da importare</span><textarea id="edImp" rows="5"></textarea></label>
+      <button id="edImpB">Importa</button>
+    </details>
+  </div>
+</div>
+</template><script type="application/json" id="data">{"titolo": "Fuga dalla Terza Media", "storia": "Il Sistema di Sicurezza ha chiuso a chiave le porte della vostra scuola, e voi siete dentro!\nDovete lasciare la struttura per poter proseguire la vostra istruzione alle scuole superiori. Per uscire dovrete attraversare due Aule. In ognuna, risolvendo degli enigmi, troverete le cifre del codice che apre la porta e guadagnerete \"Pirini\", la moneta con cui acquistare suggerimenti. Quale sarà il vostro destino?", "minuti": 7, "agg": 1797780961679, "stanze": [{"nome": "AULA 1: LA PROVA DI MATEMATICA", "intro": "La lavagna è piena di numeri: qualcuno ha lasciato tre enigmi.", "indizio": "Mettete le cifre trovate in ordine crescente.", "codice": "139", "domande": [{"testo": "Un biglietto del treno costa 12 €. Con lo sconto studenti del 25%, quanto paghi?", "tipo": "scelta", "opzioni": ["9 €", "8 €", "10 €", "3 €"], "giusta": 0, "risposta": "", "tolleranza": "", "punti": 20, "cifra": "9", "aiuto": "Il 25% è un quarto del prezzo.", "spiegazione": "12 : 4 = 3 € di sconto, quindi 12 − 3 = 9 €.", "costo": ""}, {"testo": "Il prof. Notarnicola ha tre segmenti: uno di 10 cm uno di 5 cm e uno di ??? cm. Vuole costruire un triangolo. Con quale dei seguenti segmenti sicuramente NON riuscirà a farcela?", "tipo": "scelta", "opzioni": ["5 cm", "10 cm", "25 cm", ""], "giusta": 2, "risposta": "12", "tolleranza": "", "punti": 20, "cifra": "1", "aiuto": "Conoscete triangoli equilateri, scaleni e ... ?", "spiegazione": "È possibile costruire un triangolo solo se ogni lato è minore della somma degli altri due. Questa importantissima relazione si chiama \"Disuguaglianza triangolare\".", "costo": ""}, {"testo": "Considerate l'uguaglianza 1 m² = 1 punto aura. Quanti punti aura servono per riempire l'area di un RETTANGOLO di base 20 m e altezza 12 m ?", "tipo": "numero", "opzioni": ["", "", "", ""], "giusta": 0, "risposta": "240", "tolleranza": "", "punti": 20, "cifra": "3", "aiuto": "Area del rettangolo = base × altezza", "spiegazione": "20 × 12 = 240 m².", "costo": ""}]}, {"nome": "AULA 2: LA SALA DELL'ORIENTAMENTO", "intro": "L'ultima porta: cosa vi portate a casa dalla nostra presentazione?", "indizio": "Sommate le cifre trovate e scrivete il risultato; poi aggiungete in fondo la cifra più grande.", "codice": "178", "domande": [{"testo": "Chi è l'intruso tra queste parole?\nInglese - Potenziamento sportivo - Spagnolo - Potenziamento biomedico - Francese - Tedesco", "tipo": "scelta", "opzioni": ["Spagnolo", "Tedesco", "Francese", "Potenziamento sportivo"], "giusta": 2, "risposta": "162", "tolleranza": "", "punti": 20, "cifra": "2", "aiuto": "Sono tutte materie/attività che in programma nella scuola, tranne una...", "spiegazione": "La lingua francese non è prevista nel corso di studi", "costo": ""}, {"testo": "In quale indirizzo al triennio studierai filosofia?", "tipo": "scelta", "opzioni": ["Liceo scientifico", "Entrambi", "Liceo linguistico", "Nessuna"], "giusta": 1, "risposta": "", "tolleranza": "", "punti": 20, "cifra": "7", "aiuto": "Ricorda il piano di studi che hai visto nella presentazione.", "spiegazione": "La filosofia è materia caratterizzante il percorso liceale e pertanto è presente in ogni liceo di Italia, di qualsiasi tipologia esso sia.", "costo": ""}, {"testo": "Quale tra i seguenti progetti/esperienze non è ancora attivo nella nostra scuola?", "tipo": "scelta", "opzioni": ["Certificazione Cambridge", "Viaggi di istruzione ed esperienze sportive", "Stages linguistici", "Erasmus+"], "giusta": 3, "risposta": "8", "tolleranza": "", "punti": 20, "cifra": "8", "aiuto": "Tutte sono proposte, ma solo una è in work in progress.", "spiegazione": "Dalla presentazione abbiamo visto che la scuola ha lavorato per ottenere l'accreditamento Erasmus+, ma tutt'ora non ha ricevuto nessuna risposta e pertanto è l'unico progetto proposto e non ancora attivato.", "costo": ""}]}], "pirini": 100, "costoIndizio": 30, "penCodice": 20, "premio": 50}</script><script id="app">{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='fuga-lab-bozza';
+const FONTS='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap';
+const DEF={pirini:100,costoIndizio:40,penCodice:20,premio:30};
+let D=JSON.parse($('#data').textContent);
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.stanze)&&s.agg>(D.agg||0))D=s}catch(e){}
+const fix=d=>{for(const k in DEF)if(d[k]==null||d[k]==='')d[k]=DEF[k];delete d.penalita;d.stanze.forEach(r=>r.domande.forEach(q=>{if(q.costo==null)q.costo=''}));return d};
+fix(D);
+let ART=null;
+$('#root').appendChild($('#shell').content.cloneNode(true));
+const view=$('#view');
+const SCI=[
+ {n:'Newton',bg:'#5aa9e6',body:'#6b3f2a',back:'<circle cx="33" cy="50" r="14" fill="#eef2f7"/><circle cx="67" cy="50" r="14" fill="#eef2f7"/><circle cx="31" cy="66" r="11" fill="#e1e7ef"/><circle cx="69" cy="66" r="11" fill="#e1e7ef"/>',front:'<ellipse cx="50" cy="30" rx="22" ry="11" fill="#eef2f7"/><circle cx="32" cy="36" r="7" fill="#eef2f7"/><circle cx="68" cy="36" r="7" fill="#eef2f7"/><path d="M40 72 L50 82 L60 72" fill="#fff"/>',prop:'<circle cx="81" cy="83" r="9" fill="#e2403a"/><circle cx="78" cy="80" r="3" fill="#ff8a80"/><path d="M81 74 q4 -5 8 -3" stroke="#3a7d2a" stroke-width="3" fill="none"/>'},
+ {n:'Curie',bg:'#9fd8f5',body:'#22262e',back:'<circle cx="50" cy="44" r="23" fill="#5a3a28"/><circle cx="50" cy="20" r="9" fill="#5a3a28"/>',front:'<path d="M29 44 Q31 24 50 25 Q69 24 71 44 Q63 31 50 32 Q37 31 29 44Z" fill="#5a3a28"/>',prop:'<path d="M77 70 h8 v6 l7 14 h-22 l7 -14Z" fill="#e6f4ff" stroke="#2b4f7e" stroke-width="2"/><path d="M73 84 h20 l2 6 h-24Z" fill="#7dff9a"/><circle cx="82" cy="66" r="2" fill="#7dff9a"/>'},
+ {n:'Galileo',bg:'#3d7cc9',body:'#8a2f36',back:'',front:'<ellipse cx="30" cy="42" rx="5" ry="10" fill="#9a9aa2"/><ellipse cx="70" cy="42" rx="5" ry="10" fill="#9a9aa2"/><path d="M31 50 Q33 77 50 79 Q67 77 69 50 Q61 61 50 61 Q39 61 31 50Z" fill="#8a5a3c"/><path d="M44 59 Q50 63 56 59" stroke="#f3c9a3" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M40 52 Q45 49 50 53 Q55 49 60 52" stroke="#8a5a3c" stroke-width="4" fill="none" stroke-linecap="round"/>',prop:'<g transform="rotate(-35 80 82)"><rect x="66" y="78" width="30" height="9" rx="2" fill="#c8a03c"/><rect x="92" y="76" width="5" height="13" rx="1" fill="#8a6a1c"/></g>'},
+ {n:'Lovelace',bg:'#7fc4f0',body:'#6b4bb8',back:'<circle cx="50" cy="44" r="22" fill="#2b1d16"/><ellipse cx="29" cy="58" rx="6" ry="11" fill="#2b1d16"/><ellipse cx="71" cy="58" rx="6" ry="11" fill="#2b1d16"/>',front:'<path d="M28 46 Q29 23 50 25 Q71 23 72 46 Q66 30 50 30 Q34 30 28 46Z" fill="#2b1d16"/><circle cx="50" cy="73" r="3" fill="#ffd447"/>',prop:'<rect x="70" y="72" width="22" height="16" rx="2" fill="#f7ecd0" stroke="#8a6a1c" stroke-width="1.5"/><g fill="#5a4a2a"><rect x="74" y="76" width="3" height="3"/><rect x="80" y="76" width="3" height="3"/><rect x="77" y="82" width="3" height="3"/><rect x="86" y="80" width="3" height="3"/></g>'},
+ {n:'Volta',bg:'#2f6fb5',body:'#1f3d73',back:'<ellipse cx="50" cy="35" rx="25" ry="16" fill="#c9ccd3"/>',front:'<path d="M27 40 Q30 20 50 22 Q72 20 73 40 Q66 28 52 30 Q38 27 27 40Z" fill="#dfe2e8"/><rect x="28" y="40" width="6" height="14" rx="3" fill="#c9ccd3"/><rect x="66" y="40" width="6" height="14" rx="3" fill="#c9ccd3"/><path d="M42 70 L50 82 L58 70Z" fill="#fff"/>',prop:'<g><rect x="72" y="88" width="18" height="4" fill="#c47a3a"/><rect x="72" y="84" width="18" height="4" fill="#9aa4ad"/><rect x="72" y="80" width="18" height="4" fill="#c47a3a"/><rect x="72" y="76" width="18" height="4" fill="#9aa4ad"/><rect x="72" y="72" width="18" height="4" fill="#c47a3a"/><path d="M84 66 l-4 6 h4 l-3 5" stroke="#ffd447" stroke-width="2" fill="none"/></g>'},
+ {n:'Ipazia',bg:'#a8e0ff',body:'#f4f1ea',back:'<ellipse cx="50" cy="50" rx="24" ry="27" fill="#3a2418"/>',front:'<path d="M28 44 Q30 22 50 24 Q70 22 72 44 Q64 30 50 31 Q36 30 28 44Z" fill="#3a2418"/><path d="M29 35 Q50 26 71 35" stroke="#e8b923" stroke-width="3.5" fill="none"/><path d="M26 86 Q50 76 74 86" stroke="#e8b923" stroke-width="3" fill="none"/>',prop:'<g stroke="#e8b923" stroke-width="3" stroke-linecap="round" fill="none"><path d="M82 66 L74 92"/><path d="M82 66 L90 92"/><circle cx="82" cy="66" r="3" fill="#e8b923"/></g>'}
+];
+function avatar(k,cls=''){
+  const s=SCI[((k%SCI.length)+SCI.length)%SCI.length];
+  return `<svg class="av ${cls}" viewBox="0 0 100 100" role="img" aria-label="${s.n}"><defs><clipPath id="cl${k}${cls}"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" fill="${s.bg}"/><g clip-path="url(#cl${k}${cls})">${s.back}<path d="M16 102 Q18 72 50 70 Q82 72 84 102Z" fill="${s.body}"/><rect x="44" y="60" width="12" height="12" rx="4" fill="#e9b98f"/><circle cx="50" cy="47" r="20" fill="#f3c9a3"/><circle cx="43" cy="47" r="2.6" fill="#1d2433"/><circle cx="57" cy="47" r="2.6" fill="#1d2433"/><circle cx="39" cy="54" r="3" fill="#f29b8b" opacity=".6"/><circle cx="61" cy="54" r="3" fill="#f29b8b" opacity=".6"/><path d="M44 56 Q50 61 56 56" stroke="#7a3b2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>${s.front}${s.prop}</g><circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/></svg>`;
+}
+const coin='<span class="coin" aria-hidden="true"></span>';
+let nT=4;const names=SCI.map(s=>s.n),avs=SCI.map((s,i)=>i);
+const G={phase:'setup',teams:[],room:0,q:0,turn:0,ans:0,tried:[],wrong:[],hint:false,found:[],time:0,run:false,msg:'',msgOk:false,last:null,won:false,lockT:-1,sel:-1};
+const room=()=>D.stanze[G.room];
+const ques=()=>room().domande[G.q];
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const norm=s=>String(s??'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
+const toNum=s=>Number(String(s??'').replace(/\s/g,'').replace(',','.'));
+const totalQ=()=>D.stanze.reduce((a,r)=>a+r.domande.length,0);
+const clampC=c=>Math.min(50,Math.max(30,c));
+const L='ABCD';
+function worth(){let p=Number(ques().punti)||0;if(G.tried.length)p/=2;return Math.ceil(p)}
+function cost(q){const raw=String(q.costo??'').trim();const c=raw===''?Number(D.costoIndizio):toNum(raw);return clampC(isNaN(c)?40:c)}
+const pay=(i,n)=>{const t=G.teams[i];t.coins=Math.max(0,t.coins-n)};
+
+function vault(open){
+  let bolts='',ticks='';
+  for(let i=0;i<12;i++){const a=i*Math.PI/6;bolts+=`<circle cx="${(150+116*Math.cos(a)).toFixed(1)}" cy="${(150+116*Math.sin(a)).toFixed(1)}" r="7" fill="#b3cdea"/>`}
+  for(let i=0;i<24;i++){const a=i*Math.PI/12,r1=i%2?48:44;ticks+=`<line x1="${(150+r1*Math.cos(a)).toFixed(1)}" y1="${(150+r1*Math.sin(a)).toFixed(1)}" x2="${(150+55*Math.cos(a)).toFixed(1)}" y2="${(150+55*Math.sin(a)).toFixed(1)}" stroke="#244a7a" stroke-width="3"/>`}
+  return `<svg viewBox="0 0 300 300" role="img" aria-label="${open?'Porta blindata aperta':'Porta blindata chiusa'}"><rect x="4" y="4" width="292" height="292" rx="28" fill="#061a38"/><rect x="4" y="4" width="292" height="292" rx="28" fill="none" stroke="#2e6bb0" stroke-width="4"/>
+  <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fe6ff" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="150" cy="150" r="128" fill="#9fe6ff"/><circle cx="150" cy="150" r="128" fill="url(#glow)"/><text x="150" y="162" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="34" fill="#04223f">Aperta!</text>
+  <g class="door"><circle cx="150" cy="150" r="134" fill="#284d7c"/><circle cx="150" cy="150" r="130" fill="#5d86b8"/><circle cx="150" cy="146" r="130" fill="#7aa3d1" opacity=".45"/><circle cx="150" cy="150" r="102" fill="#3a6296"/>${bolts}
+  <circle cx="150" cy="150" r="58" fill="#dde9f6"/><circle cx="150" cy="146" r="58" fill="#f5f9fd" opacity=".5"/>${ticks}<circle cx="150" cy="150" r="30" fill="#2fb8f0"/><circle cx="150" cy="144" r="24" fill="#6fd3ff"/>
+  <rect x="145" y="84" width="10" height="22" rx="3" fill="#ffd447"/><rect x="58" y="142" width="34" height="16" rx="6" fill="#244a7a"/><rect x="208" y="142" width="34" height="16" rx="6" fill="#244a7a"/></g></svg>`;
+}
+
+function top(){
+  $('#tTitolo').textContent=D.titolo;
+  $('#tStanza').textContent=G.phase==='setup'?'Pronti a partire':G.phase==='end'?'Partita conclusa':`Stanza ${G.room+1} di ${D.stanze.length}: ${room().nome}`;
+  const t=$('#timer');t.textContent=fmt(G.phase==='setup'?(Number(D.minuti)||30)*60:G.time);
+  t.classList.toggle('urgent',G.run&&G.time<=60);
+  const p=$('#bPausa');p.hidden=G.phase==='setup'||G.phase==='end';p.textContent=G.run?'Pausa':'Riprendi';
+}
+function bar(){
+  const b=$('#bar');b.hidden=G.phase==='setup';if(b.hidden)return;
+  const now=G.phase==='q'?G.sel:G.phase==='lock'?G.lockT:-1;
+  b.innerHTML=G.teams.map((t,i)=>`<div class="chip${i===now?' now':''}${t.coins<=0?' zero':''}">${avatar(t.av)}<span class="n">${esc(t.name)}</span>${coin}<span class="s" aria-label="${t.coins} Pirini">${t.coins}</span><button data-a="minus" data-i="${i}" aria-label="Togli 10 Pirini a ${esc(t.name)}">−10</button><button data-a="plus" data-i="${i}" aria-label="Aggiungi 10 Pirini a ${esc(t.name)}">+10</button></div>`).join('');
+}
+function digits(){return room().domande.map((q,i)=>i<G.found.length?`<span class="dig on">${esc(G.found[i])}</span>`:'<span class="dig">?</span>').join('')}
+function side(){return `<aside class="side"><div class="card"><h2>Cifre trovate</h2><div class="digits">${digits()}</div><p class="small">Vi serviranno per aprire il lucchetto della stanza.</p></div></aside>`}
+function vSetup(){
+  return `<section class="setup"><div><h1>${esc(D.titolo)}</h1><p class="story">${esc(D.storia)}</p>
+  <h2>Come si gioca</h2><ul class="rules"><li>Ogni squadra parte con ${esc(D.pirini)} Pirini ${coin}.</li><li>Risponde la prima squadra che si prenota: l'insegnante la seleziona prima della risposta. Risposta giusta = Pirini guadagnati e una cifra del codice.</li><li>Se una squadra sbaglia, le altre possono prenotarsi di nuovo: la domanda vale metà dei Pirini.</li><li>Un indizio si compra con i Pirini della squadra che sta rispondendo (da 30 a 50).</li><li>A fine stanza usate le cifre e l'indizio del lucchetto per aprire la porta: chi indovina il codice vince ${esc(D.premio)} Pirini, ogni codice sbagliato ne costa ${esc(D.penCodice)}.</li></ul></div>
+  <form class="card" id="fSetup"><div class="vault">${vault(false)}</div><h2>Le squadre</h2>
+  <label class="f"><span>Numero di squadre</span><select id="nT">${[2,3,4,5,6].map(n=>`<option${n===nT?' selected':''}>${n}</option>`).join('')}</select></label>
+  <div class="names">${Array.from({length:nT},(_,i)=>`<div class="nm"><button type="button" data-a="av" data-i="${i}" aria-label="Cambia lo scienziato della squadra ${i+1}" title="Cambia scienziato">${avatar(avs[i])}</button><input data-n="${i}" value="${esc(names[i])}" aria-label="Nome della squadra ${i+1}"></div>`).join('')}</div>
+  <p class="small">Tocca l'immagine per cambiare scienziato · ${D.stanze.length} stanze · ${totalQ()} domande · ${esc(D.minuti)} minuti</p>
+  <div class="row"><button class="go" type="submit">Inizia la partita</button></div></form></section>`;
+}
+function vQ(){
+  const q=ques(),r=room(),c=cost(q),has=G.sel>=0,t=has?G.teams[G.sel]:null,dis=has?'':' disabled';let body;
+  if(q.tipo==='scelta')body=`<div class="opts">${(q.opzioni||[]).map((o,k)=>String(o).trim()===''?'':`<button class="opt" data-a="pick" data-k="${k}"${G.wrong.includes(k)||!has?' disabled':''}><i>${L[k]}</i><span>${esc(o)}</span></button>`).join('')}</div>`;
+  else body=`<form class="ans" data-f="ans"><input id="inAns" autocomplete="off" inputmode="${q.tipo==='numero'?'decimal':'text'}" placeholder="${q.tipo==='numero'?'Scrivi il numero':'Scrivi la risposta'}" aria-label="Risposta"${dis}><button class="go"${dis}>Conferma</button></form>`;
+  const can=has&&t.coins>=c;
+  return `<div class="grid"><section class="card">${G.q===0&&r.intro?`<p class="intro-room">${esc(r.intro)}</p>`:''}
+  <p class="kicker">Domanda ${G.q+1} di ${r.domande.length}</p>
+  <div class="book"><div class="lab">${has?`Risponde <span style="color:var(--note)">${esc(t.name)}</span>`:'<span class="wait">Chi si è prenotato per primo?</span>'}${G.tried.length?' (domanda rubata)':''}<span class="pts">vale ${worth()} ${coin}</span></div>
+  <div class="teams">${G.teams.map((x,i)=>`<button class="tb${i===G.sel?' on':''}${G.tried.includes(i)?' out':''}" data-a="sel" data-i="${i}"${G.tried.includes(i)?' disabled':''} aria-pressed="${i===G.sel}">${avatar(x.av)}${esc(x.name)}</button>`).join('')}</div></div>
+  <p class="qtext">${esc(q.testo)}</p>${body}
+  ${G.msg?`<p class="msg bad">${esc(G.msg)}</p>`:''}${G.hint?`<div class="hint">${esc(q.aiuto)}</div>`:''}
+  <div class="row">${q.aiuto&&!G.hint?`<button class="buy" data-a="hint"${can?'':' disabled'}>Compra l'indizio: ${c} ${coin}</button>${has&&!can?`<span class="small">${esc(t.name)} non ha abbastanza Pirini.</span>`:has?'':'<span class="small">Prima selezionate la squadra.</span>'}`:''}<button data-a="skip">Salta la domanda</button></div></section>${side()}</div>`;
+}
+function vFb(){
+  const q=ques(),R=G.last;
+  const right=q.tipo==='scelta'?`${L[q.giusta]}) ${q.opzioni[q.giusta]}`:String(q.risposta).split('/')[0].trim();
+  return `<div class="grid"><section class="card fb"><p class="kicker">Domanda ${G.q+1} di ${room().domande.length}</p>
+  <h2 class="big ${R.ok?'ok':'bad'}">${R.ok?`${avatar(R.av,'lg')}Esatto! +${esc(R.pts)} ${coin} a ${esc(R.team)}`:'Nessuna squadra ha indovinato'}</h2>
+  <p class="expl">Risposta giusta: <b>${esc(right)}</b></p>${q.spiegazione?`<p class="expl">${esc(q.spiegazione)}</p>`:''}
+  <div class="found"><span class="dig on big">${esc(q.cifra)}</span><span>Nuova cifra per il lucchetto</span></div>
+  <div class="row"><button class="go" data-a="next">${G.q+1<room().domande.length?'Prossima domanda':'Vai al lucchetto'}</button></div></section>${side()}</div>`;
+}
+function vLock(){
+  return `<div class="lock"><div class="vault">${vault(false)}</div><section class="card"><p class="kicker">${esc(room().nome)}: il lucchetto</p><h2>Aprite la porta</h2>
+  <div class="digits">${digits()}</div><p class="clue">${esc(room().indizio)}</p>
+  <p class="f"><span>Quale squadra si è prenotata per provare il codice?</span></p><div class="who" role="radiogroup">${G.teams.map((t,i)=>`<label>${avatar(t.av)}<input type="radio" name="lockT" value="${i}"${i===G.lockT?' checked':''}>${esc(t.name)}</label>`).join('')}</div>
+  <form class="ans" data-f="code"><input id="inCode" autocomplete="off" placeholder="Codice" aria-label="Codice del lucchetto" style="letter-spacing:.25em"><button class="go">Apri</button></form>
+  ${G.msg?`<p class="msg ${G.msgOk?'ok':'bad'}">${esc(G.msg)}</p>`:''}
+  <div class="row"><button data-a="reveal">Mostra il codice (insegnante)</button></div></section></div>`;
+}
+function vOpen(){
+  const last=G.room+1>=D.stanze.length,t=G.teams[G.lockT];
+  return `<div class="lock"><div class="vault">${vault(true)}</div><section class="card"><p class="kicker">${esc(room().nome)}</p><h1>La porta è aperta!</h1>
+  ${G.openPrize?`<p class="msg ok" style="display:flex;align-items:center;gap:10px">${avatar(t.av)}+${esc(G.openPrize)} ${coin} a ${esc(t.name)}</p>`:''}
+  <p class="story">${last?'Era l\'ultima porta: ce l\'avete fatta!':`Prossima stanza: ${esc(D.stanze[G.room+1].nome)}.`}</p>
+  <div class="row"><button class="go" data-a="nextRoom">${last?'Vai alla classifica':'Entra nella stanza successiva'}</button></div></section></div>`;
+}
+function vEnd(){
+  const r=[...G.teams].sort((a,b)=>b.coins-a.coins);
+  return `<section class="end"><h1>${G.won?'Ce l\'avete fatta!':'Tempo scaduto!'}</h1>
+  <p class="story">${G.won?`Tutte le porte sono aperte, con ${fmt(G.time)} di margine.`:'La porta è rimasta chiusa, ma i Pirini conquistati restano.'}</p>
+  <ol class="rank">${r.map((t,i)=>`<li><span class="pos">${i+1}</span>${avatar(t.av,'lg')}<span class="n">${esc(t.name)}</span><span class="s">${t.coins} ${coin}</span></li>`).join('')}</ol>
+  <div class="row"><button class="go" data-a="again">Nuova partita</button></div></section>`;
+}
+function render(){
+  top();bar();
+  const v={setup:vSetup,q:vQ,fb:vFb,lock:vLock,open:vOpen,end:vEnd}[G.phase];
+  view.innerHTML=v();
+  const inp=$('#inAns')||$('#inCode');if(inp)inp.focus({preventScroll:true});
+  if(G.phase==='open'){const d=view.querySelector('.door');requestAnimationFrame(()=>requestAnimationFrame(()=>d&&d.classList.add('open')))}
+}
+function start(){
+  const p=Number(D.pirini)||0;
+  G.teams=names.slice(0,nT).map((n,i)=>({name:String(n).trim()||'Squadra '+(i+1),av:avs[i],coins:p}));
+  Object.assign(G,{room:0,q:0,turn:0,found:[],time:(Number(D.minuti)||30)*60,run:true,won:false});
+  startQ();
+}
+function startQ(){
+  if(!room()){end(true);return}
+  Object.assign(G,{msg:'',tried:[],wrong:[],hint:false,sel:-1,lockT:-1,openPrize:0});
+  G.phase=G.q<room().domande.length?'q':'lock';render();
+}
+function fail(){G.found.push(ques().cifra);G.last={ok:false};G.phase='fb';G.msg='';render()}
+function answer(v){
+  const q=ques();let ok;
+  if(q.tipo==='scelta')ok=v===Number(q.giusta);
+  else if(q.tipo==='numero'){const x=toNum(v),y=toNum(q.risposta);ok=!isNaN(x)&&Math.abs(x-y)<=(toNum(q.tolleranza)||0)+1e-9}
+  else ok=String(q.risposta).split('/').some(s=>norm(s)!==''&&norm(s)===norm(v));
+  if(G.sel<0)return;
+  if(ok){const pts=worth(),t=G.teams[G.sel];t.coins+=pts;G.last={ok:true,pts,team:t.name,av:t.av};G.found.push(q.cifra);G.phase='fb';G.msg='';render();return}
+  const who=G.teams[G.sel].name;G.tried.push(G.sel);if(q.tipo==='scelta')G.wrong.push(v);G.sel=-1;
+  if(G.tried.length>=G.teams.length){fail();return}
+  G.msg=`${who}: risposta sbagliata! Chi si prenota adesso? Ora la domanda vale metà dei Pirini.`;render();
+}
+function tryCode(v){
+  const nc=s=>String(s??'').toUpperCase().replace(/\s/g,'');
+  if(!nc(v))return;
+  if(G.lockT<0){G.msg='Prima selezionate la squadra che prova il codice.';G.msgOk=false;render();return}
+  const t=G.teams[G.lockT];
+  if(nc(v)===nc(room().codice)){const pr=Number(D.premio)||0;t.coins+=pr;G.openPrize=pr;G.phase='open';G.msg='';render();return}
+  const pen=Number(D.penCodice)||0;pay(G.lockT,pen);
+  G.msg=pen?`Codice sbagliato! ${t.name} perde ${pen} Pirini.`:'Codice sbagliato, riprovate.';G.msgOk=false;render();
+}
+function end(won){G.won=won;G.run=false;G.phase='end';render()}
+
+const act=e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='pick')answer(Number(b.dataset.k));
+  else if(a==='hint'){const c=cost(ques());if(G.sel<0||G.teams[G.sel].coins<c)return;pay(G.sel,c);G.hint=true;render()}
+  else if(a==='sel'){const i=Number(b.dataset.i);if(!G.tried.includes(i)){G.sel=i;G.msg='';render()}}
+  else if(a==='skip')fail();
+  else if(a==='next'){G.q++;startQ()}
+  else if(a==='plus'||a==='minus'){const t=G.teams[Number(b.dataset.i)];t.coins=Math.max(0,t.coins+(a==='plus'?10:-10));render()}
+  else if(a==='reveal'){G.msg='Il codice è: '+room().codice;G.msgOk=true;render()}
+  else if(a==='nextRoom'){G.room++;G.q=0;G.found=[];if(G.room>=D.stanze.length)end(true);else startQ()}
+  else if(a==='again'){G.phase='setup';G.run=false;render()}
+  else if(a==='av'){const i=Number(b.dataset.i),old=avs[i];avs[i]=(old+1)%SCI.length;if(names[i]===SCI[old].n)names[i]=SCI[avs[i]].n;render()}
+};
+view.addEventListener('click',act);
+$('#bar').addEventListener('click',act);
+view.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==='fSetup')start();
+  else if(f.dataset.f==='ans'){const v=$('#inAns').value;if(v.trim())answer(v)}
+  else if(f.dataset.f==='code')tryCode($('#inCode').value);
+});
+view.addEventListener('change',e=>{if(e.target.id==='nT'){nT=Number(e.target.value);render()}else if(e.target.name==='lockT'){G.lockT=Number(e.target.value);bar()}});
+view.addEventListener('input',e=>{const n=e.target.dataset.n;if(n!=null)names[Number(n)]=e.target.value});
+const tick=setInterval(()=>{if(!G.run)return;G.time--;if(G.time<=0){G.time=0;end(false);return}top()},1000);
+$('#bPausa').addEventListener('click',()=>{G.run=!G.run;top()});
+$('#bFull').addEventListener('click',()=>{try{const el=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else{const p=el.requestFullscreen&&el.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}}catch(err){}});
+
+/* ---------- editor ---------- */
+let E=null;const openR=new Set([0]);
+const eb=$('#edBody');
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+const fld=(p,l,x='')=>`<label class="f"><span>${l}</span><input data-p="${p}" value="${esc(getP(E,p))}" ${x}></label>`;
+const area=(p,l)=>`<label class="f"><span>${l}</span><textarea data-p="${p}" rows="2">${esc(getP(E,p))}</textarea></label>`;
+const numf=(p,l,x='min="0"')=>fld(p,l,`type="number" ${x} data-num="1"`);
+const newQ=()=>({testo:'',tipo:'scelta',opzioni:['','','',''],giusta:0,risposta:'',tolleranza:'',punti:20,costo:'',cifra:'',aiuto:'',spiegazione:''});
+function qEd(ri,qi,q){
+  const b=`stanze.${ri}.domande.${qi}`;let kind;
+  if(q.tipo==='scelta')kind=`<div>${[0,1,2,3].map(k=>`<div class="oe"><input type="radio" name="g-${ri}-${qi}" value="${k}" data-p="${b}.giusta" data-num="1"${Number(q.giusta)===k?' checked':''} aria-label="La risposta ${L[k]} è quella giusta"><input data-p="${b}.opzioni.${k}" value="${esc(q.opzioni[k]??'')}" placeholder="Risposta ${L[k]}${k>1?' (facoltativa)':''}" aria-label="Risposta ${L[k]}"></div>`).join('')}<p class="small">Seleziona il pallino accanto alla risposta giusta.</p></div>`;
+  else if(q.tipo==='numero')kind=`<div class="two">${fld(b+'.risposta','Risposta (numero)','inputmode="decimal"')}${fld(b+'.tolleranza','Margine accettato (es. 0,5), facoltativo','inputmode="decimal"')}</div>`;
+  else kind=fld(b+'.risposta','Risposta (più risposte valide separate da /)');
+  return `<div class="qed"><div class="qed-h"><b>Domanda ${qi+1}</b><span class="sp"></span><button data-e="upQ" data-ri="${ri}" data-qi="${qi}" aria-label="Sposta la domanda ${qi+1} più in alto">↑ Su</button><button data-e="delQ" data-ri="${ri}" data-qi="${qi}" class="danger">Elimina</button></div>
+  ${area(b+'.testo','Testo della domanda')}
+  <div class="three"><label class="f"><span>Tipo di risposta</span><select data-p="${b}.tipo" data-re="1">${[['scelta','Scelta multipla'],['numero','Numero'],['parola','Parola o frase']].map(([v,l])=>`<option value="${v}"${q.tipo===v?' selected':''}>${l}</option>`).join('')}</select></label>${numf(b+'.punti','Pirini guadagnati se giusta')}${fld(b+'.cifra','Cifra che fa trovare','maxlength="3"')}</div>
+  ${kind}<div class="two">${fld(b+'.aiuto','Indizio (facoltativo)')}${fld(b+'.costo','Costo dell\'indizio (30–50 Pirini)',`type="number" min="30" max="50" step="5" placeholder="${esc(E.costoIndizio)} (predefinito)"`)}</div>${area(b+'.spiegazione','Spiegazione mostrata dopo la risposta (facoltativa)')}</div>`;
+}
+function renderEd(){
+  eb.innerHTML=`<div class="ed-sec"><h2>Impostazioni generali</h2>${fld('titolo','Titolo del gioco')}${area('storia','Storia iniziale')}
+  ${numf('minuti','Durata della partita (minuti)')}
+  <h3>${coin} I Pirini</h3>
+  <div class="two">${numf('pirini','Pirini iniziali di ogni squadra')}${numf('costoIndizio','Costo predefinito di un indizio (30–50)','min="30" max="50" step="5"')}${numf('premio','Pirini vinti da chi apre il lucchetto')}${numf('penCodice','Pirini persi per un codice sbagliato')}</div>
+  <p class="small">Il costo dell'indizio si può cambiare anche domanda per domanda; se lasci vuoto vale quello predefinito.</p></div>
+  ${E.stanze.map((r,ri)=>`<details class="room" data-ri="${ri}"${openR.has(ri)?' open':''}><summary>Stanza ${ri+1}: ${esc(r.nome)}<span>${r.domande.length} domande · codice ${esc(r.codice)||'mancante'}</span></summary>
+  ${fld(`stanze.${ri}.nome`,'Nome della stanza')}${area(`stanze.${ri}.intro`,'Frase di ingresso nella stanza (facoltativa)')}
+  <div class="two">${area(`stanze.${ri}.indizio`,'Indizio del lucchetto: come si ricava il codice dalle cifre')}${fld(`stanze.${ri}.codice`,'Codice che apre il lucchetto')}</div>
+  ${r.domande.map((q,qi)=>qEd(ri,qi,q)).join('')}
+  <div class="ed-acts"><button data-e="addQ" data-ri="${ri}">+ Aggiungi domanda</button><button data-e="upR" data-ri="${ri}">↑ Sposta la stanza su</button><button data-e="delR" data-ri="${ri}" class="danger">Elimina la stanza</button></div></details>`).join('')}
+  <button data-e="addR">+ Aggiungi stanza</button>`;
+}
+function edMsg(t,ok){const m=$('#edMsg');m.textContent=t;m.className='msg '+(ok?'ok':'bad')}
+function openEd(){$('#edDown').hidden=!(ready&&!ART);E=structuredClone(D);G.run=false;top();edMsg('',true);renderEd();$('#editor').hidden=false}
+const PIN='1212';let unlocked=false;
+$('#bEdit').addEventListener('click',()=>{if(unlocked){openEd();return}G.run=false;top();$('#pinMsg').textContent='';$('#pinIn').value='';$('#pin').hidden=false;$('#pinIn').focus()});
+$('#pinNo').addEventListener('click',()=>{$('#pin').hidden=true});
+$('#pinF').addEventListener('submit',e=>{e.preventDefault();if($('#pinIn').value.trim()===PIN){unlocked=true;$('#pin').hidden=true;openEd()}else{$('#pinMsg').textContent='PIN sbagliato.';$('#pinIn').value='';$('#pinIn').focus()}});
+$('#edCancel').addEventListener('click',()=>{$('#editor').hidden=true});
+eb.addEventListener('input',e=>{const el=e.target,p=el.dataset.p;if(!p||el.dataset.re)return;setP(E,p,el.dataset.num?(el.value===''?'':Number(el.value)):el.value)});
+eb.addEventListener('change',e=>{const el=e.target;if(!el.dataset.re)return;setP(E,el.dataset.p,el.value);const q=getP(E,el.dataset.p.replace(/\.tipo$/,''));if(!Array.isArray(q.opzioni))q.opzioni=['','','',''];if(q.giusta==null)q.giusta=0;renderEd()});
+eb.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.ri!=null&&d.tagName==='DETAILS'){const i=Number(d.dataset.ri);d.open?openR.add(i):openR.delete(i)}},true);
+eb.addEventListener('click',e=>{
+  const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e,ri=Number(b.dataset.ri),qi=Number(b.dataset.qi),S=E.stanze;
+  if((a==='delQ'||a==='delR')&&!b.dataset.armed){b.dataset.armed='1';b.textContent='Conferma eliminazione';return}
+  if(a==='addR'){S.push({nome:'Nuova stanza',intro:'',indizio:'Mettete le cifre trovate in ordine.',codice:'',domande:[newQ()]});openR.add(S.length-1)}
+  else if(a==='delR')S.splice(ri,1);
+  else if(a==='upR'&&ri>0)[S[ri-1],S[ri]]=[S[ri],S[ri-1]];
+  else if(a==='addQ')S[ri].domande.push(newQ());
+  else if(a==='delQ')S[ri].domande.splice(qi,1);
+  else if(a==='upQ'&&qi>0){const d=S[ri].domande;[d[qi-1],d[qi]]=[d[qi],d[qi-1]]}
+  renderEd();
+});
+function check(x){
+  const errs=[];if(!x.stanze.length)errs.push('Serve almeno una stanza.');
+  const ci=Number(x.costoIndizio);if(!(ci>=30&&ci<=50))errs.push('Il costo predefinito dell\'indizio deve essere tra 30 e 50 Pirini.');
+  if(!(Number(x.pirini)>=0))errs.push('Indica i Pirini iniziali.');
+  x.stanze.forEach((r,i)=>{const s=`Stanza ${i+1}`;
+    if(!String(r.codice).trim())errs.push(`${s}: manca il codice del lucchetto.`);
+    if(!r.domande.length)errs.push(`${s}: aggiungi almeno una domanda.`);
+    r.domande.forEach((q,j)=>{const w=`${s}, domanda ${j+1}`;
+      if(!String(q.testo).trim())errs.push(`${w}: manca il testo.`);
+      if(q.tipo==='scelta'&&!String(q.opzioni[q.giusta]??'').trim())errs.push(`${w}: la risposta segnata come giusta è vuota.`);
+      if(q.tipo!=='scelta'&&!String(q.risposta).trim())errs.push(`${w}: manca la risposta.`);
+      if(q.tipo==='numero'&&isNaN(toNum(q.risposta)))errs.push(`${w}: la risposta deve essere un numero.`);
+      const c=String(q.costo??'').trim();if(c!==''&&!(toNum(c)>=30&&toNum(c)<=50))errs.push(`${w}: il costo dell'indizio deve essere tra 30 e 50 Pirini.`);
+    });
+  });
+  return errs;
+}
+function buildDoc(d){
+  return '<!DOCTYPE html>\n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(document.title)+'</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="'+FONTS+'" rel="stylesheet"><style id="css">'+$('#css').textContent+'</style></head><body><div id="root"></div><template id="shell">'+$('#shell').innerHTML+'</template><script type="application/json" id="data">'+JSON.stringify(d).replace(/</g,'\\u003c')+'<\/script><script id="app">'+$('#app').textContent+'<\/script></body></html>';
+}
+$('#edSave').addEventListener('click',async()=>{
+  const errs=check(E);if(errs.length){edMsg(errs.slice(0,4).join(' ')+(errs.length>4?` (e altri ${errs.length-4})`:''),false);return}
+  E.agg=Date.now();
+  if(ART){
+    edMsg('Salvataggio in corso…',true);
+    try{await ART.publish(buildDoc(E));D=structuredClone(E);edMsg('Salvato! La pagina si ricarica con la nuova versione.',true)}
+    catch(err){const c=String((err&&(err.code||err.message))||'');edMsg(c.includes('not_')?'Solo chi ha i permessi di modifica può salvare questo gioco.':c.includes('conflict')?'Il gioco è stato salvato da un\'altra finestra: la pagina si ricarica, poi riprova.':'Salvataggio non riuscito, riprova tra poco.',false)}
+  }else{
+    try{localStorage.setItem(KEY,JSON.stringify(E))}catch(err){}
+    D=structuredClone(E);G.phase='setup';G.run=false;render();
+    edMsg('Salvato solo in questo browser (anteprima). Apri il gioco dal suo link per salvare per tutti.',true);
+  }
+});
+$('#edCopy').addEventListener('click',()=>{
+  const t=JSON.stringify(E);
+  const fall=()=>{$('#edImp').value=t;$('#edImp').select();edMsg('Copia manuale: i dati sono selezionati nel riquadro qui sotto.',true)};
+  try{navigator.clipboard.writeText(t).then(()=>edMsg('Dati copiati: incollali in un documento per conservarli.',true),fall)}catch(err){fall()}
+});
+$('#edImpB').addEventListener('click',()=>{
+  try{const x=JSON.parse($('#edImp').value);if(!x||!Array.isArray(x.stanze))throw 0;E=fix(x);openR.clear();openR.add(0);renderEd();edMsg('Dati importati: controlla le domande e premi Salva modifiche.',true)}
+  catch(err){edMsg('Questi dati non sono validi: incolla esattamente quelli copiati con il pulsante.',false)}
+});
+let ready=false;
+try{const p=window.claude&&window.claude.use&&window.claude.use('artifact');if(p&&p.then)p.then(a=>{ART=a||null;ready=true}).catch(()=>{ready=true});else ready=true}catch(err){ready=true}
+$('#edDown').addEventListener('click',()=>{
+  const errs=check(E);if(errs.length){edMsg(errs.slice(0,4).join(' '),false);return}
+  E.agg=Date.now();const url=URL.createObjectURL(new Blob([buildDoc(E)],{type:'text/html'}));
+  const a=document.createElement('a');a.href=url;a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  edMsg('Pagina scaricata: caricala su GitHub al posto del vecchio index.html.',true);
+});
+render();
+}</script></body></html>
